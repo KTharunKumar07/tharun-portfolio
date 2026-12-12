@@ -1,0 +1,84 @@
+/* K THARUN KUMAR PORTFOLIO: loaded after Bootstrap so these rules override it.
+   Colours are CSS variables. The light theme swaps them when the hidden checkbox is ticked. */
+:root{--bg:#0b0c0f;--bg2:#14161b;--fg:#f2f1ec;--mut:#9a9b9f;--line:rgba(255,255,255,.14);--ac:#c6f24e;--onac:#10130a;
+--head:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+/* :has() lets the page react to the checkbox with no JavaScript */
+html:has(#theme-toggle:checked){--bg:#f6f4ee;--bg2:#ebe8df;--fg:#16170f;--mut:#63645c;--line:rgba(0,0,0,.16);--ac:#3d6b0f;--onac:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
+h1,h2,h3{font-family:var(--head);line-height:1.05;color:var(--fg)}
+a{color:inherit}.mono{font-family:var(--mono)}.small{font-size:.85rem;color:var(--mut)}
+:focus-visible,#theme-toggle:focus-visible ~ .site-nav .theme-btn{outline:2px solid var(--ac);outline-offset:3px}
+.sec{padding-block:clamp(4rem,9vw,7rem)}
+h2{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:2.2rem}
+h2 em{font-style:normal;color:var(--ac)}
+
+/* scroll progress line (CSS-only, Chrome/Edge; hidden elsewhere) */
+.progress-line{position:fixed;inset:0 0 auto;height:3px;background:var(--ac);transform:scaleX(0);transform-origin:left;z-index:60}
+@supports (animation-timeline:scroll()){.progress-line{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+
+/* navigation */
+.site-nav{position:sticky;top:0;z-index:50;padding:.8rem 0;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:800 1.4rem var(--head);text-decoration:none}.logo span{color:var(--ac)}
+.nav-links a{text-decoration:none;color:var(--mut);font-size:.92rem;transition:color .2s;white-space:nowrap}.nav-links a:hover{color:var(--fg)}
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;transition:transform .4s}
+.theme-btn:hover{transform:rotate(180deg)}
+@media(max-width:720px){.logo{display:none}.nav-links{overflow-x:auto;scrollbar-width:none;font-size:.85rem}}
+
+/* hero */
+.hero{min-height:calc(100svh - 70px);display:flex;align-items:center;padding-block:3rem}
+.hello{font:500 1.2rem var(--mono);color:var(--mut)}
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;letter-spacing:-.04em;margin:.5rem 0 1rem}
+/* CSS typing: width grows 0 to 34ch (34 letters) in 34 steps; the right border is the cursor */
+.role{margin:0}
+.typing{display:inline-block;width:34ch;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:bottom;font:500 clamp(.78rem,3.7vw,1.3rem) var(--mono);color:var(--ac);border-right:2px solid var(--ac);animation:typing 3.2s steps(34) .4s both,caret .8s step-end infinite}
+@keyframes typing{from{width:0}}@keyframes caret{50%{border-color:transparent}}
+.lead-text{color:var(--mut);font-size:1.15rem;max-width:34rem;margin:1rem 0 1.6rem}
+.btn-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.8rem 1.4rem;border-radius:99px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-pill:hover{transform:translateY(-3px)}
+.btn-pill.solid{background:var(--ac);border-color:var(--ac);color:var(--onac)}.btn-pill.solid:hover{box-shadow:0 10px 30px -8px var(--ac)}
+.btn-pill.ghost:hover{background:var(--bg2)}
+.icon-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none;transition:all .25s}
+.icon-btn:hover{background:var(--ac);color:var(--onac);transform:translateY(-3px)}
+.hero-pic{position:relative;width:min(100%,360px);margin-inline:auto}
+.photo{aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);transform:rotate(3deg);transition:transform .5s}
+.photo:hover{transform:rotate(0)}.photo img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;padding:.45rem .9rem;border-radius:99px;background:var(--bg);border:1px solid var(--line);font:.78rem var(--mono);animation:bob 5s ease-in-out infinite}
+.c1{left:-1rem;bottom:2.5rem}.c2{right:-.5rem;top:2rem;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:991px){.hero-pic{width:min(70%,280px);margin-inline:0}}
+
+/* about, skills, projects */
+.about p{color:var(--mut);font-size:1.15rem}
+.skill,.project{padding:1.8rem;border:1px solid var(--line);border-radius:24px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.skill:hover,.project:hover{transform:translateY(-6px);border-color:var(--ac)}
+.skill>i{font-size:1.7rem;color:var(--ac)}.skill h3{font-size:1.6rem;margin:1rem 0}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.tags span{padding:.25rem .8rem;border:1px solid var(--line);border-radius:99px;font:.8rem var(--mono)}
+.project{background:var(--bg2);padding:2rem}.project:hover{box-shadow:0 20px 50px -25px var(--ac)}
+.project h3{font-size:clamp(1.7rem,3vw,2.2rem);margin:.6rem 0 .3rem}.project p{color:var(--mut)}
+.pno{font:.85rem var(--mono);color:var(--ac)}.psub{color:var(--ac)!important;margin-bottom:1rem}
+
+/* education timeline */
+.tl{border-left:1px solid var(--line);margin-left:.5rem;padding:0}
+.tl li{position:relative;display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:0 0 2.2rem 2rem}
+.tl li::before{content:"";position:absolute;left:-6px;top:.45rem;width:11px;height:11px;border-radius:50%;background:var(--ac)}
+.yr{font:.9rem var(--mono);color:var(--ac)}.tl h3{font-size:1.5rem}.tl p{color:var(--mut);margin:0}
+
+/* contact form (restyles Bootstrap's .form-control) */
+.form label{display:block;margin-top:1rem;font-size:.9rem;color:var(--mut)}
+.form-control{background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem}
+.form-control:focus{background:var(--bg2);color:var(--fg);border-color:var(--ac);box-shadow:0 0 0 .2rem color-mix(in srgb,var(--ac) 25%,transparent)}
+.foot{padding-block:2rem;border-top:1px solid var(--line);color:var(--mut)}
+
+/* scroll-in animation: only in browsers that support view(); others just show everything */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+}
+@keyframes rise{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
